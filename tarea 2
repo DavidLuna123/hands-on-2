@@ -1,0 +1,78 @@
+hands- on 2 
+public class DiscretsMaths {
+
+    public static void main(String[] args){
+
+        // Sales (X) y Advertising (Y) — Dataset Benetton
+        double[] X = {23,26,30,34,43};
+        double[] Y = {651,762,856,1063,1190};
+
+        SimpleLinearRegression slr =
+                new SimpleLinearRegression(X, Y);
+
+        slr.showData();
+        slr.calculate();
+
+        System.out.println("B1 (pendiente) = " + slr.getB1());
+        System.out.println("B0 (intersección) = " + slr.getB0());
+
+        System.out.println("\nPredicción = 40:");
+        System.out.println(slr.predict(40));
+    }
+}
+
+clase 2 
+
+import java.util.Arrays;
+
+public class SimpleLinearRegression {
+
+    private double[] X; // Sales
+    private double[] Y; // Advertising
+
+    private double sumX=0,sumY=0,sumXY=0,sumX2=0;
+    private double b0,b1;
+
+    SimpleLinearRegression(double[] X,double[] Y){
+        this.X=X;
+        this.Y=Y;
+    }
+
+    public void showData(){
+        System.out.println("Sales: "+Arrays.toString(X));
+        System.out.println("Advertising: "+Arrays.toString(Y));
+    }
+
+    public void calculate(){
+
+        int n=X.length;
+
+        for(int i=0;i<n;i++){
+            sumX+=X[i];
+            sumY+=Y[i];
+            sumXY+=X[i]*Y[i];
+            sumX2+=X[i]*X[i];
+        }
+
+        // B1
+        b1=(n*sumXY - sumX*sumY)/(n*sumX2 - sumX*sumX);
+
+        // B0
+        double meanX=sumX/n;
+        double meanY=sumY/n;
+
+        b0=meanY - b1*meanX;
+    }
+
+    public double predict(double x){
+        return b0 + b1*x;
+    }
+
+    public double getB0(){
+        return b0;
+    }
+
+    public double getB1(){
+        return b1;
+    }
+}
